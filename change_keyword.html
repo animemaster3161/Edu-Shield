@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060a12">
+  <title>Change Security Keyword | MGMCOET Student Portal</title>
+  <link rel="icon" type="image/jpeg" href="mgmcoet-mark.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="password-recovery.css">
+  <style>
+    #successOverlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(3,8,20,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    #successOverlay[hidden]{display:none!important}
+    .success-dialog{width:min(460px,100%);padding:26px;border:1px solid rgba(156,202,255,.28);border-radius:20px;background:#101a30;box-shadow:0 24px 80px rgba(0,0,0,.45);text-align:center}
+    .success-dialog h2{margin:0 0 9px;font-size:21px}
+    .success-dialog p{color:#b7c7df;line-height:1.55;font-size:13px}
+    #downloadRecoveryLink{display:flex;text-align:center;text-decoration:none;margin-top:18px}
+    .success-continue{display:inline-block;margin-top:14px;color:#74dff2;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="bg-wrap" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata"><source src="bg.mp4" type="video/mp4"></video>
+    <div class="bg-scrim"></div>
+  </div>
+
+  <div class="mgm-badge">
+    <div class="name">MGMCOET</div>
+    <div class="sub">Unofficial Student Portal</div>
+  </div>
+
+  <main class="stage">
+    <section class="card" aria-labelledby="pageTitle">
+      <div class="eyebrow">Chat encryption</div>
+      <h1 id="pageTitle">Change security keyword</h1>
+      <p class="tagline">Change your keyword, or restore your chat key with Recovery Codes and your account password.</p>
+
+      <div id="historyNotice" class="form-message info" role="alert" aria-live="assertive">
+        Use your Recovery Codes file and account password to restore your chat key without the old keyword.
+      </div>
+      <div id="statusMessage" class="form-message" role="status" aria-live="polite"></div>
+
+      <form id="keywordForm" hidden novalidate>
+        <section id="changeKeywordPanel">
+        <h2 style="font-size:15px;margin:4px 0 12px">Change keyword</h2>
+        <div class="field">
+          <label for="accountPassword">Account password</label>
+          <input id="accountPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="currentKeyword">Current security keyword (required to keep existing chats)</label>
+          <input id="currentKeyword" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="newKeyword">New security keyword</label>
+          <input id="newKeyword" type="password" autocomplete="new-password" minlength="6" required>
+        </div>
+        <div class="field">
+          <label for="confirmKeyword">Confirm new security keyword</label>
+          <input id="confirmKeyword" type="password" autocomplete="new-password" minlength="6" required>
+        </div>
+        <button id="saveKeywordButton" class="btn-primary" type="submit">Update security keyword</button>
+        <p style="text-align:center;margin:14px 0 0;font-size:13px">Forgot your keyword? <a href="#recover" id="forgotKeywordLink" style="color:#74dff2">Use Recovery Codes</a></p>
+        <p style="text-align:center;margin:10px 0 0;font-size:13px">Lost your keyword and codes? <a href="reset_chat_identity.html" style="color:#74dff2">Create a new chat key</a></p>
+        </section>
+
+        <section id="recoverKeywordPanel" hidden>
+          <h2 style="font-size:15px;margin:4px 0 12px">Forgot keyword</h2>
+          <div class="field"><label for="recoveryAccountPassword">Account password</label><input id="recoveryAccountPassword" type="password" autocomplete="current-password"></div>
+          <div class="field"><label for="recoveryFile">Recovery Codes file</label><input id="recoveryFile" type="file" accept=".json,application/json" style="width:100%"></div>
+          <div class="field"><label for="recoveryNewKeyword">New security keyword</label><input id="recoveryNewKeyword" type="password" autocomplete="new-password" minlength="6"></div>
+          <div class="field"><label for="recoveryConfirmKeyword">Confirm new security keyword</label><input id="recoveryConfirmKeyword" type="password" autocomplete="new-password" minlength="6"></div>
+          <button id="recoverKeywordButton" class="btn-primary" type="button">Restore chat key and reset keyword</button>
+          <p style="text-align:center;margin:14px 0 0;font-size:13px">Know your keyword? <a href="#change" id="backToChangeLink" style="color:#74dff2">Change it</a></p>
+          <p style="text-align:center;margin:10px 0 0;font-size:13px">No Recovery Codes? <a href="reset_chat_identity.html" style="color:#74dff2">Create a new chat key</a></p>
+        </section>
+      </form>
+
+      <nav class="page-links" aria-label="Account links">
+        <a id="loginLink" href="login.html" hidden>Sign in</a>
+        <a id="communityLink" href="community.html">Back to community</a>
+      </nav>
+    </section>
+  </main>
+
+  <div id="successOverlay" hidden>
+    <section class="success-dialog" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+      <div class="eyebrow">Recovery backup</div>
+      <h2 id="successTitle">Security keyword updated</h2>
+      <p id="successText">Download your new Recovery Codes file.</p>
+      <a id="downloadRecoveryLink" class="btn-primary" download="MGMCOET-Recovery-Codes.json">Download Recovery Codes</a>
+        <p style="margin-bottom:0">Your account password opens this file if you forget your keyword.</p>
+      <a class="success-continue" href="community.html">Continue to chat</a>
+    </section>
+  </div>
+
+  
+
+<script type="module" src="change_keyword.js"></script>
+</body>
+</html>
